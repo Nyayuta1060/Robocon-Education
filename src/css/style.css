@@ -1,0 +1,250 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-card: #0f3460;
+  --accent-primary: #e94560;
+  --accent-secondary: #533483;
+  --text-primary: #eaeaea;
+  --text-secondary: #a0a0a0;
+  --node-unlocked: #e94560;
+  --node-locked: #4a4a5a;
+  --line-color: #e94560;
+  --line-locked: #4a4a5a;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  min-height: 100vh;
+}
+
+header {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid rgba(233, 69, 96, 0.2);
+  padding: 1.5rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 0.3rem;
+}
+
+main {
+  padding: 3rem 0;
+}
+
+.skill-tree-container {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  overflow-x: auto;
+  position: relative;
+}
+
+.column-headers {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+}
+
+.column-header {
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.75rem 1rem;
+  background: rgba(233, 69, 96, 0.1);
+  border: 1px solid rgba(233, 69, 96, 0.3);
+  border-radius: 6px;
+}
+
+.skill-tree {
+  position: relative;
+  min-height: 500px;
+}
+
+.tree-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.tree-row {
+  display: grid;
+  gap: 1rem;
+}
+
+.tree-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+}
+
+.skill-node {
+  width: 90px;
+  height: 90px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 2px solid var(--node-unlocked);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(233, 69, 96, 0.2);
+}
+
+.skill-node:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 25px rgba(233, 69, 96, 0.4);
+  border-color: var(--text-primary);
+}
+
+.skill-node.locked {
+  border-color: var(--node-locked);
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+.skill-node.locked:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--node-locked);
+}
+
+.node-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.node-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 0.25rem;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skill-node.locked .node-number {
+  color: var(--node-locked);
+}
+
+.skill-node.locked .node-label {
+  color: var(--node-locked);
+}
+
+/* SVG接続線 */
+.connections-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.connection-line {
+  stroke: var(--line-color);
+  stroke-width: 2;
+  fill: none;
+  opacity: 0.6;
+}
+
+.connection-line.locked {
+  stroke: var(--line-locked);
+  opacity: 0.3;
+}
+
+footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid rgba(233, 69, 96, 0.2);
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 1.5rem 0;
+  margin-top: 3rem;
+  font-size: 0.85rem;
+}
+
+/* レスポンシブ */
+@media (max-width: 1200px) {
+  .skill-node {
+    width: 80px;
+    height: 80px;
+  }
+
+  .node-number {
+    font-size: 1.3rem;
+  }
+
+  .node-label {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .skill-tree-container {
+    padding: 1.5rem 1rem;
+  }
+
+  .skill-node {
+    width: 70px;
+    height: 70px;
+  }
+
+  .node-number {
+    font-size: 1.1rem;
+  }
+
+  .node-label {
+    font-size: 0.65rem;
+  }
+
+  .column-header {
+    font-size: 0.8rem;
+    padding: 0.5rem;
+  }
+}
